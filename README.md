@@ -65,3 +65,10 @@ ever completes.
 - `trailerField(fields, name)` — case-insensitive lookup, or `undefined`.
 - `collectTrailerFields(bytes)` — `{ body, fields }`.
 - `TrailerStream` — `new TrailerStream(onBody)`, `push(chunk)`, `finish()` returns the field map.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
